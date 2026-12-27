@@ -1,8 +1,7 @@
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
 html, body {
-  width: 100%;
-  height: 100%;
+  width: 100%; height: 100%;
   overflow: hidden;
   background: #0d0612;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -11,108 +10,99 @@ html, body {
 }
 
 #c {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 1;
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  display: block; z-index: 1;
 }
 
 .content {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
+  position: fixed; inset: 0; z-index: 5;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
   text-align: center;
-  padding: 20px 24px;
+  padding: 24px 20px;
   pointer-events: none;
 }
 
-/* ===== рамка счётчика ===== */
-.counter-frame {
-  margin-bottom: 28px;
-  padding: 14px 22px 16px;
-  border: 1px solid rgba(255, 140, 180, 0.35);
-  border-radius: 18px;
-  background: rgba(255, 80, 140, 0.06);
+/* ===== РАМКА ===== */
+.frame {
+  width: min(300px, 86vw);
+  padding: 16px 18px 18px;
+  margin-bottom: 30px;
+  border: 1.5px solid rgba(255, 130, 175, 0.45);
+  border-radius: 20px;
+  background: rgba(255, 70, 130, 0.07);
   box-shadow:
-    0 0 0 1px rgba(255, 107, 157, 0.08),
-    0 0 28px rgba(255, 77, 141, 0.12),
-    inset 0 0 20px rgba(255, 100, 160, 0.04);
+    0 0 0 4px rgba(255, 100, 150, 0.06),
+    0 0 40px rgba(255, 80, 140, 0.15);
   opacity: 0;
-  animation: fadeUp 1.1s ease 0.2s forwards;
+  animation: up 1s ease 0.15s forwards;
 }
 
-.counter-label {
-  font-size: 0.68rem;
-  letter-spacing: 3px;
-  text-transform: lowercase;
-  color: rgba(255, 180, 210, 0.5);
-  margin-bottom: 8px;
+.frame-title {
+  font-size: 0.7rem;
+  letter-spacing: 4px;
+  color: rgba(255, 180, 210, 0.55);
+  margin-bottom: 10px;
 }
 
-.counter {
+.row {
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  width: 100%;
 }
 
-.counter-item {
+.cell {
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
-  min-width: 56px;
-  padding: 0 4px;
 }
 
-.counter-item .num {
-  font-size: 1.5rem;
+.num {
+  font-size: 1.6rem;
   font-weight: 700;
   color: #ffb6d0;
-  text-shadow: 0 0 16px rgba(255, 107, 157, 0.55);
-  line-height: 1.15;
+  text-shadow: 0 0 18px rgba(255, 107, 157, 0.6);
+  line-height: 1.1;
 }
 
-.counter-item .lbl {
-  margin-top: 3px;
+.lbl {
+  margin-top: 4px;
   font-size: 0.68rem;
   color: rgba(255, 190, 220, 0.5);
-  letter-spacing: 0.2px;
 }
 
-.sep {
+.line {
   width: 1px;
-  height: 28px;
-  background: linear-gradient(to bottom, transparent, rgba(255, 140, 180, 0.35), transparent);
-  margin: 0 4px;
+  height: 32px;
+  background: rgba(255, 140, 180, 0.3);
+  flex-shrink: 0;
+  margin: 0 2px;
 }
 
 /* ===== текст ===== */
-.hearts-top {
+.deco {
   color: #ff8fb8;
-  font-size: 1.05rem;
+  font-size: 1rem;
   letter-spacing: 12px;
   margin-bottom: 12px;
   opacity: 0;
-  animation: fadeUp 1.1s ease 0.4s forwards, twinkle 2.6s ease 1.6s infinite;
+  animation: up 1s ease 0.35s forwards, twinkle 2.5s ease 1.5s infinite;
 }
 
 h1 {
-  font-size: clamp(1.65rem, 6.5vw, 2.25rem);
+  font-size: clamp(1.7rem, 6.5vw, 2.3rem);
   font-weight: 700;
   background: linear-gradient(90deg, #ffc0d8, #ff6b9d, #ffc0d8);
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  letter-spacing: 1px;
   opacity: 0;
-  animation: fadeUp 1.1s ease 0.55s forwards, shine 4s linear 2s infinite;
+  animation: up 1s ease 0.5s forwards, shine 4s linear 2s infinite;
 }
 
 .love {
@@ -121,74 +111,61 @@ h1 {
   color: #ff9ec0;
   font-weight: 600;
   opacity: 0;
-  animation: fadeUp 1.1s ease 0.75s forwards, pulse 2.6s ease 2.2s infinite;
+  animation: up 1s ease 0.7s forwards, pulse 2.6s ease 2s infinite;
 }
 
-.message {
+.msg {
   margin-top: 22px;
   font-size: 0.95rem;
   line-height: 1.65;
   color: rgba(255, 215, 235, 0.78);
   opacity: 0;
-  animation: fadeUp 1.1s ease 1s forwards;
+  animation: up 1s ease 0.95s forwards;
 }
 
-.hearts-bottom {
-  margin-top: 20px;
-  font-size: 1.5rem;
+.deco2 {
+  margin-top: 18px;
+  font-size: 1.4rem;
   opacity: 0;
-  animation: fadeUp 1.1s ease 1.2s forwards, heartbeat 1.7s ease 2.5s infinite;
+  animation: up 1s ease 1.15s forwards, beat 1.7s ease 2.4s infinite;
 }
 
 .hint {
-  margin-top: 18px;
+  margin-top: 16px;
   font-size: 0.7rem;
-  color: rgba(255, 180, 210, 0.32);
+  color: rgba(255, 180, 210, 0.3);
   opacity: 0;
-  animation: fadeUp 1.1s ease 1.8s forwards;
+  animation: up 1s ease 1.7s forwards;
 }
 
-@keyframes fadeUp {
+@keyframes up {
   from { opacity: 0; transform: translateY(14px); }
   to   { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes pulse {
   0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.04); }
+  50% { transform: scale(1.04); }
 }
-
 @keyframes twinkle {
   0%, 100% { opacity: 0.65; letter-spacing: 12px; }
-  50%      { opacity: 1; letter-spacing: 15px; }
+  50% { opacity: 1; letter-spacing: 15px; }
 }
-
 @keyframes shine {
   to { background-position: 200% center; }
 }
-
-@keyframes heartbeat {
+@keyframes beat {
   0%, 100% { transform: scale(1); }
-  15%      { transform: scale(1.18); }
-  30%      { transform: scale(1); }
-  45%      { transform: scale(1.12); }
-  60%      { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+  60% { transform: scale(1); }
 }
 
 .close-btn {
-  position: fixed;
-  top: 14px;
-  right: 14px;
-  z-index: 20;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-  color: #ffb0d0;
-  font-size: 16px;
-  cursor: pointer;
+  position: fixed; top: 14px; right: 14px; z-index: 20;
+  width: 36px; height: 36px; border: none; border-radius: 50%;
+  background: rgba(255,255,255,0.08); color: #ffb0d0;
+  font-size: 16px; cursor: pointer;
   backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
 }
 .close-btn:active { background: rgba(255,107,157,0.3); }
