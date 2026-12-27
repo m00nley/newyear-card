@@ -107,7 +107,7 @@ function frame(now) {
     ctx.globalAlpha = Math.max(0, p.alpha * p.life);
     ctx.fillStyle = '#ff8fb8';
     ctx.font = `${p.size}px serif`;
-    ctx.fillText(p.ch, 0, 0);
+    ctx.fillText(p.char, 0, 0);
     ctx.restore();
   }
 
