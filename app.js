@@ -11,6 +11,53 @@ if (tg) {
   document.getElementById('closeBtn').onclick = () => window.close();
 }
 
+/* ===== счётчик от 25 декабря 2026 ===== */
+const START = new Date(2026, 11, 25); // месяц 11 = декабрь
+
+function plural(n, one, few, many) {
+  const abs = Math.abs(n) % 100;
+  const n1 = abs % 10;
+  if (abs > 10 && abs < 20) return many;
+  if (n1 > 1 && n1 < 5) return few;
+  if (n1 === 1) return one;
+  return many;
+}
+
+function updateCounter() {
+  const now = new Date();
+  let years = now.getFullYear() - START.getFullYear();
+  let months = now.getMonth() - START.getMonth();
+  let days = now.getDate() - START.getDate();
+
+  if (days < 0) {
+    months -= 1;
+    // дней в предыдущем месяце
+    const prev = new Date(now.getFullYear(), now.getMonth(), 0);
+    days += prev.getDate();
+  }
+  if (months < 0) {
+    years -= 1;
+    months += 12;
+  }
+
+  // если дата ещё не наступила
+  if (now < START) {
+    years = 0; months = 0; days = 0;
+  }
+
+  document.getElementById('years').textContent = years;
+  document.getElementById('months').textContent = months;
+  document.getElementById('days').textContent = days;
+
+  document.getElementById('years-lbl').textContent = plural(years, 'год', 'года', 'лет');
+  document.getElementById('months-lbl').textContent = plural(months, 'месяц', 'месяца', 'месяцев');
+  document.getElementById('days-lbl').textContent = plural(days, 'день', 'дня', 'дней');
+}
+
+updateCounter();
+setInterval(updateCounter, 60 * 1000); // обновлять раз в минуту
+
+/* ===== canvas particles ===== */
 const canvas = document.getElementById('c');
 const ctx = canvas.getContext('2d');
 let W = 0, H = 0, dpr = 1;
@@ -25,7 +72,6 @@ function resize() {
 window.addEventListener('resize', resize);
 resize();
 
-// only simple symbols that work everywhere
 const SYMBOLS = ['♡', '♥', '✦', '✧', '·', '∗', '❄', '+', '˚'];
 const particles = [];
 
@@ -33,16 +79,13 @@ function spawn(px, py, burst) {
   const count = burst ? (8 + Math.floor(Math.random() * 6)) : 1;
   for (let i = 0; i < count; i++) {
     const isHeart = Math.random() < 0.55;
-    const size = isHeart ? (14 + Math.random() * 18) : (8 + Math.random() * 10);
-    const symbol = SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)];
-
     particles.push({
       x: typeof px === 'number' ? px : Math.random() * W,
       y: typeof py === 'number' ? py : H + 40,
       vx: burst ? (Math.random() - 0.5) * 4 : (Math.random() - 0.5) * 0.6,
       vy: burst ? -(1.5 + Math.random() * 2.8) : -(0.5 + Math.random() * 1.1),
-      size: size,
-      char: symbol || '♡',
+      size: isHeart ? (14 + Math.random() * 18) : (8 + Math.random() * 10),
+      char: SYMBOLS[Math.floor(Math.random() * SYMBOLS.length)] || '♡',
       alpha: 0.35 + Math.random() * 0.55,
       rot: Math.random() * Math.PI * 2,
       vr: (Math.random() - 0.5) * 0.03,
@@ -53,7 +96,6 @@ function spawn(px, py, burst) {
   }
 }
 
-// start with floating particles
 for (let i = 0; i < 35; i++) {
   spawn();
   if (particles[i]) {
@@ -66,9 +108,7 @@ function onPointer(e) {
   e.preventDefault();
   const t = e.touches ? e.touches[0] : e;
   if (!t) return;
-  const x = t.clientX * dpr;
-  const y = t.clientY * dpr;
-  spawn(x, y, true);
+  spawn(t.clientX * dpr, t.clientY * dpr, true);
 }
 
 canvas.addEventListener('click', onPointer);
@@ -83,7 +123,6 @@ function frame(now) {
   ctx.fillStyle = '#0d0612';
   ctx.fillRect(0, 0, W, H);
 
-  // soft glow
   const g = ctx.createRadialGradient(W / 2, H * 0.45, 0, W / 2, H * 0.45, Math.min(W, H) * 0.5);
   g.addColorStop(0, 'rgba(255, 70, 130, 0.09)');
   g.addColorStop(0.6, 'rgba(180, 30, 90, 0.03)');
@@ -98,10 +137,7 @@ function frame(now) {
 
   for (let i = particles.length - 1; i >= 0; i--) {
     const p = particles[i];
-    if (!p || !p.char) {
-      particles.splice(i, 1);
-      continue;
-    }
+    if (!p || !p.char) { particles.splice(i, 1); continue; }
 
     p.vy += p.gravity * (dt * 0.06);
     p.x  += p.vx * (dt * 0.06);
@@ -119,14 +155,12 @@ function frame(now) {
     ctx.rotate(p.rot);
     ctx.globalAlpha = Math.max(0, p.alpha * p.life);
     ctx.fillStyle = '#ff8fb8';
-    ctx.font = p.size + 'px "Segoe UI Symbol", "Apple Color Emoji", "Noto Sans Symbols", serif';
+    ctx.font = p.size + 'px "Segoe UI Symbol", "Apple Color Emoji", serif';
     ctx.fillText(p.char, 0, 0);
     ctx.restore();
   }
 
-  if (particles.length > 110) {
-    particles.splice(0, particles.length - 110);
-  }
+  if (particles.length > 110) particles.splice(0, particles.length - 110);
 
   ctx.globalAlpha = 1;
   requestAnimationFrame(frame);
