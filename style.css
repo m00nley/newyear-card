@@ -7,6 +7,7 @@ html, body {
   background: #0d0612;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
   -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 #c {
@@ -31,68 +32,72 @@ html, body {
   pointer-events: none;
 }
 
+
 .hearts-top {
   color: #ff8fb8;
-  font-size: 1.1rem;
-  letter-spacing: 10px;
-  margin-bottom: 12px;
+  font-size: 1.15rem;
+  letter-spacing: 12px;
+  margin-bottom: 14px;
   opacity: 0;
-  animation: fadeUp 1.2s ease 0.3s forwards;
+  animation: fadeUp 1.2s ease 0.4s forwards, twinkle 2.5s ease 1.5s infinite;
 }
 
 h1 {
-  font-size: clamp(1.6rem, 6vw, 2.2rem);
+  font-size: clamp(1.7rem, 6.5vw, 2.3rem);
   font-weight: 700;
-  background: linear-gradient(90deg, #ffb6d0, #ff6b9d, #ffb6d0);
+  background: linear-gradient(90deg, #ffc0d8, #ff6b9d, #ffc0d8);
+  background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   letter-spacing: 1px;
   opacity: 0;
-  animation: fadeUp 1.2s ease 0.5s forwards;
+  animation: fadeUp 1.2s ease 0.6s forwards, shine 4s linear 2s infinite;
 }
 
 .love {
-  margin-top: 14px;
-  font-size: clamp(1.15rem, 4.5vw, 1.45rem);
+  margin-top: 16px;
+  font-size: clamp(1.2rem, 5vw, 1.55rem);
   color: #ff9ec0;
   font-weight: 600;
   opacity: 0;
-  animation: fadeUp 1.2s ease 0.8s forwards, pulse 2.8s ease 2s infinite;
+  animation: fadeUp 1.2s ease 0.9s forwards, pulse 2.6s ease 2.2s infinite;
 }
 
 .message {
-  margin-top: 22px;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: rgba(255, 210, 230, 0.75);
+  margin-top: 24px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: rgba(255, 215, 235, 0.78);
   opacity: 0;
-  animation: fadeUp 1.2s ease 1.2s forwards;
+  animation: fadeUp 1.2s ease 1.3s forwards;
 }
 
-.hearts-bottom {
-  margin-top: 28px;
-  font-size: 1.8rem;
+.hint {
+  margin-top: 36px;
+  font-size: 0.75rem;
+  color: rgba(255, 180, 210, 0.4);
   opacity: 0;
-  animation: fadeUp 1.2s ease 1.5s forwards, heartbeat 1.6s ease 2.5s infinite;
+  animation: fadeUp 1.2s ease 2s forwards;
 }
 
 @keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
+  from { opacity: 0; transform: translateY(18px); }
   to   { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes pulse {
   0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.04); }
+  50%      { transform: scale(1.05); }
 }
 
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  15%      { transform: scale(1.2); }
-  30%      { transform: scale(1); }
-  45%      { transform: scale(1.15); }
-  60%      { transform: scale(1); }
+@keyframes twinkle {
+  0%, 100% { opacity: 0.7; letter-spacing: 12px; }
+  50%      { opacity: 1; letter-spacing: 16px; }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
 }
 
 .close-btn {
@@ -109,5 +114,6 @@ h1 {
   font-size: 16px;
   cursor: pointer;
   backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
 }
-.close-btn:active { background: rgba(255,107,157,0.25); }
+.close-btn:active { background: rgba(255,107,157,0.3); }
