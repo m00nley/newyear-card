@@ -1,113 +1,102 @@
-* { margin: 0; padding: 0; box-sizing: border-box; }
-
-html, body {
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
-  background: #0d0612;
-  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
-  -webkit-tap-highlight-color: transparent;
+const tg = window.Telegram?.WebApp;
+if (tg) {
+  try {
+    tg.ready();
+    tg.expand();
+    tg.setHeaderColor('#0d0612');
+    tg.setBackgroundColor('#0d0612');
+  } catch(e) {}
+  document.getElementById('closeBtn').onclick = () => tg.close();
+} else {
+  document.getElementById('closeBtn').onclick = () => window.close();
 }
 
-#c {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 1;
+const canvas = document.getElementById('c');
+const ctx = canvas.getContext('2d');
+let W, H;
+
+function resize() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  W = canvas.width  = (innerWidth  * dpr) | 0;
+  H = canvas.height = (innerHeight * dpr) | 0;
+  canvas.style.width  = innerWidth  + 'px';
+  canvas.style.height = innerHeight + 'px';
+}
+addEventListener('resize', resize);
+resize();
+
+// floating hearts & sparkles
+const particles = [];
+const HEARTS = ['♡', '♥', '💕', '✦', '✧', '·', '∗'];
+
+function spawn() {
+  const isHeart = Math.random() < 0.45;
+  particles.push({
+    x: Math.random() * W,
+    y: H + 20,
+    vy: -(0.4 + Math.random() * 1.1),
+    vx: (Math.random() - 0.5) * 0.6,
+    size: isHeart ? (12 + Math.random() * 18) : (6 + Math.random() * 10),
+    char: HEARTS[(Math.random() * HEARTS.length) | 0],
+    alpha: 0.3 + Math.random() * 0.6,
+    rot: Math.random() * 6.28,
+    vr: (Math.random() - 0.5) * 0.03,
+    life: 1,
+    decay: 0.0015 + Math.random() * 0.002
+  });
 }
 
-.content {
-  position: fixed;
-  inset: 0;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 24px;
-  pointer-events: none;
+// initial burst
+for (let i = 0; i < 35; i++) {
+  spawn();
+  particles[i].y = Math.random() * H;
 }
 
-.hearts-top {
-  color: #ff8fb8;
-  font-size: 1.1rem;
-  letter-spacing: 10px;
-  margin-bottom: 12px;
-  opacity: 0;
-  animation: fadeUp 1.2s ease 0.3s forwards;
+let last = 0;
+function frame(now) {
+  const dt = Math.min(32, now - last);
+  last = now;
+
+  ctx.fillStyle = '#0d0612';
+  ctx.fillRect(0, 0, W, H);
+
+  // soft glow in center
+  const g = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, Math.min(W,H)*0.55);
+  g.addColorStop(0, 'rgba(255, 80, 140, 0.07)');
+  g.addColorStop(1, 'transparent');
+  ctx.fillStyle = g;
+  ctx.fillRect(0, 0, W, H);
+
+  // spawn new ones
+  if (Math.random() < 0.12) spawn();
+
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
+  for (let i = particles.length - 1; i >= 0; i--) {
+    const p = particles[i];
+    p.x += p.vx * (dt * 0.06);
+    p.y += p.vy * (dt * 0.06);
+    p.rot += p.vr;
+    p.life -= p.decay * (dt * 0.06);
+
+    if (p.life <= 0 || p.y < -40) {
+      particles.splice(i, 1);
+      continue;
+    }
+
+    ctx.save();
+    ctx.translate(p.x, p.y);
+    ctx.rotate(p.rot);
+    ctx.globalAlpha = p.alpha * p.life;
+    ctx.fillStyle = '#ff8fb8';
+    ctx.font = `${p.size}px serif`;
+    ctx.fillText(p.char, 0, 0);
+    ctx.restore();
+  }
+
+  ctx.globalAlpha = 1;
+  requestAnimationFrame(frame);
 }
 
-h1 {
-  font-size: clamp(1.6rem, 6vw, 2.2rem);
-  font-weight: 700;
-  background: linear-gradient(90deg, #ffb6d0, #ff6b9d, #ffb6d0);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  letter-spacing: 1px;
-  opacity: 0;
-  animation: fadeUp 1.2s ease 0.5s forwards;
-}
-
-.love {
-  margin-top: 14px;
-  font-size: clamp(1.15rem, 4.5vw, 1.45rem);
-  color: #ff9ec0;
-  font-weight: 600;
-  opacity: 0;
-  animation: fadeUp 1.2s ease 0.8s forwards, pulse 2.8s ease 2s infinite;
-}
-
-.message {
-  margin-top: 22px;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: rgba(255, 210, 230, 0.75);
-  opacity: 0;
-  animation: fadeUp 1.2s ease 1.2s forwards;
-}
-
-.hearts-bottom {
-  margin-top: 28px;
-  font-size: 1.8rem;
-  opacity: 0;
-  animation: fadeUp 1.2s ease 1.5s forwards, heartbeat 1.6s ease 2.5s infinite;
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50%      { transform: scale(1.04); }
-}
-
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  15%      { transform: scale(1.2); }
-  30%      { transform: scale(1); }
-  45%      { transform: scale(1.15); }
-  60%      { transform: scale(1); }
-}
-
-.close-btn {
-  position: fixed;
-  top: 14px;
-  right: 14px;
-  z-index: 20;
-  width: 36px;
-  height: 36px;
-  border: none;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.08);
-  color: #ffb0d0;
-  font-size: 16px;
-  cursor: pointer;
-  backdrop-filter: blur(6px);
-}
-.close-btn:active { background: rgba(255,107,157,0.25); }
+requestAnimationFrame(frame);
