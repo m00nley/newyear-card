@@ -1,0 +1,79 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+}
+
+#c {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.ui {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 48px 20px 0;
+  text-align: center;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.title {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: #ff9ec0;
+  text-shadow: 0 0 20px rgba(255, 107, 157, 0.6);
+  letter-spacing: 1px;
+  opacity: 0;
+  animation: fadeIn 1.4s ease 0.6s forwards;
+}
+
+.subtitle {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: rgba(255, 182, 210, 0.85);
+  opacity: 0;
+  animation: fadeIn 1.4s ease 1.1s forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.close-btn {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 20;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffb0d0;
+  font-size: 16px;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: background 0.2s;
+}
+
+.close-btn:active {
+  background: rgba(255, 107, 157, 0.25);
+}
