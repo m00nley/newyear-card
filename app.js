@@ -11,7 +11,6 @@ if (tg) {
   document.getElementById('closeBtn').onclick = () => window.close();
 }
 
-/* ===== счётчик от 25 декабря 2026 ===== */
 const START = new Date(2026, 11, 25); // месяц 11 = декабрь
 
 function plural(n, one, few, many) {
